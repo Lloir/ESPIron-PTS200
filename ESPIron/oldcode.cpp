@@ -302,7 +302,7 @@ void TimerScreen() {
         espIron.setTimeOutBoost( InputScreen(BoostTimerItems) );
         break;
       case 3: {
-        // todo: get this from NVS
+        // TODO: get this from NVS
         setRotary(0, 50, 5, WAKEUPthreshold);
         WAKEUPthreshold = InputScreen(WAKEUPthresholdItems);
         accel.setMotionThreshold(WAKEUPthreshold);

@@ -50,7 +50,7 @@ void GyroSensor::init(){
                               static_cast<void*>(this),
                               [](TimerHandle_t h) { static_cast<GyroSensor*>(pvTimerGetTimerID(h))->_accel_poll(); }
                             );
-    // TODO: realct on events from mode changes
+    // TODO: react on events from mode changes
     //if (_tmr_accel)
     //  xTimerStart( _tmr_accel, portMAX_DELAY );
   }

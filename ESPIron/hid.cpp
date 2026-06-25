@@ -825,7 +825,7 @@ void ViSet_TemperatureSetup::_buildMenu(){
     pageAutoSelect(page, idx);
 
     /*
-      // todo: add celsius/farenh label
+      // TODO: add Celsius/Fahrenheit label
       // value label hint position in the bottom center of screen
       auto txt = new MuiItem_U8g2_StaticText(u8g2, nextIndex(), def_timeouts_label[i], PAGE_TITLE_FONT, u8g2.getDisplayWidth()/2, u8g2.getDisplayHeight());
       txt->h_align = text_align_t::bottom;
