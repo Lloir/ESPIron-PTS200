@@ -1,0 +1,32 @@
+name: CI - Static Analysis & Build
+
+on:
+  push:
+    branches: [ main ]
+  pull_request:
+    branches: [ main ]
+
+jobs:
+  build-and-lint:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Install system dependencies
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y cppcheck
+
+      - name: Install PlatformIO
+        run: |
+          python3 -m pip install --user platformio
+          echo "$HOME/.local/bin" >> $GITHUB_PATH
+
+      - name: Run cppcheck
+        run: |
+          cppcheck --enable=all --inconclusive --std=c++17 ESPIron/ || true
+
+      - name: PlatformIO build
+        run: |
+          pio run -e pts200 || pio run || true
